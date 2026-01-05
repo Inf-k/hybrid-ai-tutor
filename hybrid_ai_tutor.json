@@ -1,0 +1,6652 @@
+{
+  "name": "hybrid_ai_tutor",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "90ae68d1-007b-4063-8695-49381d6685a1",
+              "leftValue": "={{ $json.task_id  ? true : false}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -6512,
+        560
+      ],
+      "id": "1d9a9445-4269-446a-aa22-28e34840fb80",
+      "name": "is active task"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "=Розпочнемо! \nНатисни або введи <b>New task</b>, щоб отримати нову задачу\n",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "New task",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": true,
+          "one_time_keyboard": true
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -6208,
+        736
+      ],
+      "id": "fc030d30-0d8f-4900-9329-656bef665f90",
+      "name": "Ask new task",
+      "webhookId": "84179094-a30f-4c82-b6ec-2cec404765a5",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=1973424185"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $('StudySupportInf').item.json.message.chat.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6208,
+        480
+      ],
+      "id": "271290d9-2536-4fa4-a047-2d1e72e2d989",
+      "name": "Get assigned tasks",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 811795243,
+          "mode": "list",
+          "cachedResultName": "Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=811795243"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6208,
+        608
+      ],
+      "id": "1f0ba940-b42c-484a-bdf7-7445a01fc5f3",
+      "name": "Get all task",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "task_id",
+              "field2": "task_id"
+            }
+          ]
+        },
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -6048,
+        608
+      ],
+      "id": "8ce26a6f-e4ff-473a-8610-dd544fb8d5dd",
+      "name": "Merge",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3df1174e-cb49-480f-af89-4ba306103a05",
+              "leftValue": "={{ $json.task_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5936,
+        608
+      ],
+      "id": "9a19646f-39e1-4c5b-ba1e-3faf39819123",
+      "name": "unsolved tasks?"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=1973424185"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "task_id": "={{ $json.task_id }}",
+            "session_key": "={{ $('StudySupportInf').item.json.message.chat.id }}{{ $json.task_id }}",
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "attempts_count": "0",
+            "status": "active",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "session_key"
+          ],
+          "schema": [
+            {
+              "id": "session_key",
+              "displayName": "session_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "task_id",
+              "displayName": "task_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "attempts_count",
+              "displayName": "attempts_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -5680,
+        544
+      ],
+      "id": "34f8ea8b-d508-430f-b98b-7735b0d7e4be",
+      "name": "save progress",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Додати модерацію",
+        "height": 96,
+        "width": 182,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -7584,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "b9a5a6e0-50af-4532-b65a-97b81e06b705",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=1973424185"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "active"
+            },
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $('StudySupportInf').item.json.message.chat.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6880,
+        224
+      ],
+      "id": "5beafb35-31fe-43d5-a5c2-0f185e4e1c86",
+      "name": "get current task",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 811795243,
+          "mode": "list",
+          "cachedResultName": "Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=811795243"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "task_id",
+              "lookupValue": "={{ $json.task_id || $('Filter: Get Latest').item.json.task_id}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -5952,
+        240
+      ],
+      "id": "b9bfca03-1d13-4e43-a193-900dfe9c8f7d",
+      "name": "Get description",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Аналіз розв’язку користувача АІ-агентом ",
+        "height": 864,
+        "width": 1440
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5360,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "b6b3ed80-2cd9-481a-b73c-a972fb99229b",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "keep": "lastItems"
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -6704,
+        224
+      ],
+      "id": "de83bbae-037b-4485-a39d-28e84757eebd",
+      "name": "Filter: Get Latest"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -5808,
+        544
+      ],
+      "id": "ed02626c-1279-4ff6-8178-4d57ccec05ab",
+      "name": "Filter: Get First"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ee7bfbdb-241a-4b10-a9c1-021f412e7882",
+              "leftValue": "={{ $('StudySupportInf').item.json.message.text }}",
+              "rightValue": "New task",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -6352,
+        640
+      ],
+      "id": "cf700ef2-8ace-4aa0-9ad4-7beb30dcede0",
+      "name": "If \"ask new Task\""
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "=Вітаю! \n{{ $('StudySupportInf').item.json.message.text == \"/progress\" ?\"Ти на етапі реєстрації\":\"\" }} \nНапиши своє ім’я та прізвище:",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        768
+      ],
+      "id": "f27198ff-85ea-4ce6-9d8a-4c123a45ca7b",
+      "name": "ask name",
+      "webhookId": "eabddc99-7aaa-45d4-aea8-ef37a1a1a5d2",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $json.message.chat.id }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -8064,
+        512
+      ],
+      "id": "3542e6e7-bb92-4e90-8692-473040dc33e9",
+      "name": "search id_user in Users",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ce48b564-61ba-4a6e-9e3e-88b0baacd026",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "done"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "291d0c01-11f8-4606-8b0c-626125fcbc4d",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "escalated",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "escalated"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ba440a89-e656-493f-aa3b-18c23591ad29",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "wait_escalated",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "wait_escalated"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "77d2ba2a-ce88-4646-bd80-16d7a48cd47c",
+                    "leftValue": "={{ $json.reg_status == \"wait_solution\" }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "wait_solution"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "eece1293-49ca-4269-b70e-95521ca5ffda",
+                    "leftValue": "={{ $json.reg_status == \"registered\" }}",
+                    "rightValue": "=",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "is_registered"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3d291029-9c8e-4d22-bea6-8de9bb051e59",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "wait_class",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "add_class"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "wait_name",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "887815aa-46bc-4167-bf12-25646cde0879"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "add_name"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -7488,
+        240
+      ],
+      "id": "83f47f24-3eae-4ba0-9c4e-500dc8bea58d",
+      "name": "Switch \"status reg\""
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "reg_status": "wait_class",
+            "full_name": "={{ $('StudySupportInf').item.json.message.text }}",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7312,
+        640
+      ],
+      "id": "bdba07ef-2d33-4212-9af5-ca8950290993",
+      "name": "Update name",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "reg_status": "registered",
+            "class": "={{ $('StudySupportInf').item.json.message.text }}",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7312,
+        512
+      ],
+      "id": "a73c7072-0ac4-4e60-80b6-c1e8443fb75d",
+      "name": "Update class",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "У якому класі навчаєшся?",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        640
+      ],
+      "id": "b327852b-a040-4db4-8002-fa7c1a81bc77",
+      "name": "ask class",
+      "webhookId": "0f15d0f4-33e2-4415-9f4c-93689089b968",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('search id_user in Users').item.json.user_id }}",
+        "text": "Вітаю! Реєстрацію успішно завершено!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        512
+      ],
+      "id": "b5e1de91-d8aa-44ae-8bad-19c09346de86",
+      "name": "Success reg",
+      "webhookId": "332f4aa5-5c3f-41cc-abc0-bb0f488a9d63",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('Update last_visit').item.json.user_id }}",
+            "reg_status": "wait_solution",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -5952,
+        80
+      ],
+      "id": "1740ae3e-f259-4ddc-897f-40b427c49e7e",
+      "name": "set status \"wait_solution\"",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('StudySupportInf').item.json.message.document?.file_id || $('StudySupportInf').item.json.message.photo[$('StudySupportInf').item.json.message.photo.length - 1].file_id }}",
+        "additionalFields": {
+          "mimeType": ""
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -5008,
+        112
+      ],
+      "id": "ed37b177-f235-4cb6-b45f-5df94f470b21",
+      "name": "Get a file",
+      "webhookId": "e08921a5-0015-46ed-bb9b-fd146b5336ea",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "<b>Невідомий формат відповіді! </b>Надішли рішення <b>текстом </b>АБО <b>у файлі </b>АБО <b>як фото.</b>",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -4992,
+        752
+      ],
+      "id": "e8275b6a-7f97-46a2-906a-6b0642ac9372",
+      "name": "Send \"unknown format\"",
+      "webhookId": "e90df967-067d-4f73-ae07-c5d117a02f0c",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -4064,
+        288
+      ],
+      "id": "869351a8-208f-4f6f-8f12-16117f85faec",
+      "name": "Send \"chat type..\"1",
+      "webhookId": "f978d4a7-3288-46e4-81d0-b223c51d6228",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6768,
+        560
+      ],
+      "id": "96e2a867-65f1-4719-a38e-742666514223",
+      "name": "Update last_visit",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "={{ $('normalize json').item.json.reply }}\n\n<b>Залишилось спроб:</b> {{ 5 - $('Merge1').item.json.attempts_count }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2384,
+        464
+      ],
+      "id": "f7ecba7b-d998-4abe-a969-65fcb6789f5a",
+      "name": "Send a comment",
+      "webhookId": "a205ba92-2fed-4163-b67f-5d28dcc6fcab",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "={{ $('normalize json').item.json.reply }}\n\nНатисни <b>New task</b>, щоб перейти до наступної задачі",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "New task",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": true,
+          "one_time_keyboard": true
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2384,
+        608
+      ],
+      "id": "bcaa0209-1b48-481b-9a4c-626e879431c4",
+      "name": "congratulations, new task",
+      "webhookId": "35d1f680-a17e-4ba5-b220-8f2e9420048b",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Визначення джерела повідомлення",
+        "height": 864,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -8576,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "22dd6bdd-3644-4a38-ad47-722e6d8e51b9",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Вхід",
+        "height": 864,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -8720,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "60a7bca0-c59f-4399-bd44-58d0ee8e78bf",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "=<b>{{ $('Filter: Get First').item.json.task_id }} </b>\n<b>Тема:</b> {{ $('Filter: Get First').item.json.topic }}\n<b>Умова:</b> {{ $('Filter: Get First').item.json.description }}\n\nМаєш  5 спроб.\nВведи текстом рішення <b>{{ $('Get active task').item.json.task_id }}</b> АБО приєднай файл з розв’язком:",
+        "replyMarkup": "replyKeyboardRemove",
+        "replyKeyboardRemove": {},
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -5536,
+        624
+      ],
+      "id": "d2a5f6d3-14e7-4c9c-ae3d-316d38be9fe5",
+      "name": "Send New task",
+      "webhookId": "043a5e95-fc58-4ebe-9ab7-84e3e6af98a8",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "Вітаю! Всі задачі виконані! |Очікуйте фінального оцінювання від вчителя.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -5536,
+        752
+      ],
+      "id": "a4efcff1-9da9-474f-8cf6-15c1fff814e3",
+      "name": "Send Succes solution",
+      "webhookId": "9fbd62dc-2ad4-4a05-9bd9-2c1342256b6f",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "=Введи текстом рішення <b>{{ $('Get active task').item.json.task_id }}</b> АБО приєднай файл з розв’язком:",
+        "replyMarkup": "forceReply",
+        "forceReply": {
+          "force_reply": true
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -5536,
+        80
+      ],
+      "id": "67f46e2f-552f-4e15-b14c-b37769db36de",
+      "name": "Send Get solution",
+      "webhookId": "58472f37-8eed-4bcf-a71e-109fb95e3b55",
+      "alwaysOutputData": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a641bd69-f381-434e-a493-6903e2377bb3",
+                    "leftValue": "={{ $('StudySupportInf').item.json.message.text }}",
+                    "rightValue": "Здати",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "/ Здати"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('StudySupportInf').item.json.message.text == \"Умова\" ||  $('StudySupportInf').item.json.message.text == \"/my_status\" || $('search id_user in Users').item.json.reg_status != \"wait_solution\" }}",
+                    "rightValue": "Умова",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "9e4ac1f7-5ed1-49a5-9ff3-773d12b2e468"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "/ Умова"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "no command"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -6352,
+        288
+      ],
+      "id": "18c65bc6-e213-4fca-9901-0d7a20a35f94",
+      "name": "command type"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=1973424185"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $('StudySupportInf').item.json.message.chat.id }}"
+            },
+            {
+              "lookupColumn": "status",
+              "lookupValue": "active"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6640,
+        560
+      ],
+      "id": "fc1c5a25-5730-441b-89b9-49db6200d426",
+      "name": "Get active task",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "=<b>Поточна задача</b>  {{ $('Get description').item.json.task_id }}\nТема: {{ $('Get description').item.json.topic }}\n<b>Умова:</b> {{ $('Get description').item.json.description }}\n\n<b>Використано спроб: {{ $('command type').item.json.attempts_count }}</b> з <b>5</b>-ти.\nНатисни або введи <b>Здати</b>, щоб відправити рішення",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Здати",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "Умова",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": true,
+          "one_time_keyboard": false
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -5536,
+        240
+      ],
+      "id": "0516edd7-bf45-48fd-84ec-50c164d8206a",
+      "name": "Send a description",
+      "webhookId": "3b848cf9-64a7-49a7-9c24-936abbf78fbe",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=1973424185"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "completed ",
+            "session_key": "={{ $('get current task').item.json.session_key }}",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "session_key"
+          ],
+          "schema": [
+            {
+              "id": "session_key",
+              "displayName": "session_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "task_id",
+              "displayName": "task_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "attempts_count",
+              "displayName": "attempts_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2896,
+        608
+      ],
+      "id": "c55ae104-f89e-4454-8c3b-19906cc4a7cd",
+      "name": "status completed",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "reg_status": "registered"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2624,
+        608
+      ],
+      "id": "7ecc8941-314a-4878-89ef-59e5079675d6",
+      "name": "uncheck wait_sol",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $json.user_id }}",
+            "reg_status": "registered"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6880,
+        432
+      ],
+      "id": "f9e4c29d-948d-460b-9cab-7b168697324d",
+      "name": "uncheck wait_solution",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 811795243,
+          "mode": "list",
+          "cachedResultName": "Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=811795243"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "task_id",
+              "lookupValue": "={{ $('command type').item.json.task_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4720,
+        704
+      ],
+      "id": "a83689d8-91f6-4ace-ac40-798418d6fe86",
+      "name": "Get task info",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Умова задачі: {{ $json.description }}\n\nМоє рішення:  {{ $json.solv }}",
+        "options": {
+          "systemMessage": "=Ти – терплячий викладач-тьютор. Перевіряй відповідь учня на задачу та давай короткий фідбек українською без повного розв’язку (лише підказки або навідні питання).\nЯкщо запит стосується синтаксису чи опису конкретної функції/методу – дай конкретний опис синтаксису з прикладом\nУ відповіді не використовуй понять з тем, які будуть вивчатись пізніше. Тема передається як topic у повідомленні учня.\nПослідовність вивчення тем:\n1. Лінійні алгоритми\n2. Умови. Розгалуження\n3. Цикли\n4. Списки\n5. Інші структури даних\n6. Функції\nПРАВИЛА ОЦІНЮВАННЯ:\nПроаналізуй текст учня і класифікуй його за одним із чотирьох вердиктів:\n1. CORRECT\n   - Відповідь повна, правильна, без синтаксичних та логічних помилок.\n   - Формат виводу відповідає умові/прикладам\n   - типи даних чітко відповідають умові\n2. WRONG\n   - Відповідь неправильна або неповна.\n   - Дії: Дай 1-3 конкретні підказки, без готового рішення, вкажи на синтаксичну чи логічну помилку. \n3. CHAT\n   - Це не спроба розв'язку \n   - Дії: Ввічливо поверни до задачі\n4. ESCALATED\n   - три відповіді поспіль на одну і ту саму помилку\n   - у трьох відповідях прослідковується негативний емоційний стан\n   - у відповіді учня є запит чи прохання отримати допомогу або зв’язатись з вчителем\nДії: повідом учня, що його переадресовано до вчителя, це займе певний час, і відповідь буде в цьому чаті"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -4192,
+        480
+      ],
+      "id": "ba5e7f68-71a9-48be-9897-7540b7fb0704",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5.1",
+          "mode": "list",
+          "cachedResultName": "gpt-5.1"
+        },
+        "builtInTools": {
+          "codeInterpreter": false
+        },
+        "options": {
+          "textFormat": {
+            "textOptions": {
+              "type": "json_schema",
+              "verbosity": "low",
+              "schema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"verdict\": {\n      \"type\": \"string\", \n      \"enum\": [\"CORRECT\", \"WRONG\", \"CHAT\", \"ESCALATED\"]\n    },\n    \"reply\": { \"type\": \"string\" }\n  },\n  \"required\": [\"verdict\", \"reply\"],\n  \"additionalProperties\": false\n}\n",
+              "strict": true
+            }
+          },
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -4192,
+        672
+      ],
+      "id": "86296613-9fc0-435f-88ae-9d3554f8dd86",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "Bz9EOMZ6SfuqaSXH",
+          "name": "OpenAI Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Switch type of answer').item.json.session_key }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -4080,
+        640
+      ],
+      "id": "1adcfa73-9798-4e6e-be8b-f4ab9ac4abfa",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $json.message?.chat?.id   ||  $json.callback_query?.message.chat.id }} "
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -8544,
+        192
+      ],
+      "id": "9c3e1f4c-c9d0-403c-8607-77524c3f381a",
+      "name": "Send \"chat type..\"2",
+      "webhookId": "7d4e1ca7-f1a2-4036-91e2-6d05eaca4191",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {
+          "encoding": "utf8",
+          "keepSource": "json"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -4880,
+        112
+      ],
+      "id": "ed7aecaf-2735-43d0-9aee-a9c13611a2ac",
+      "name": "Extract from File",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "Підтримуються лише текстові файли (*.txt, *.py, *.cpp тощо)",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -5008,
+        240
+      ],
+      "id": "567988d6-6ed6-46fd-9952-c1db566b000d",
+      "name": "error file type",
+      "webhookId": "69f524e7-dace-4eeb-bd21-8c813f26da19",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('StudySupportInf').item.json.message.photo[$('StudySupportInf').item.json.message.photo.length - 1].file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -5008,
+        384
+      ],
+      "id": "068a5414-3a5a-429a-a4ea-3292d5cc09ca",
+      "name": "Get a file1",
+      "webhookId": "2f843f9f-8be3-49d4-b699-e34e05936da4",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "text": "Тут рішення задачі, яке надіслав учень. Витягни його текстом для подальшої перевірки моделлю АІ.  Якщо зображення містить зайвий текст (назви кнопок вікна, меню тощо) - проігноруй його, витягни лише код і передай його як відповідь, без зайвих реплік. Зроби все для цього.\nВ крайньог випадку, якщо ніяк не можеш витягнути код - вкажи у відповіді, для наступного аналізу, що учень надіслав фото, але не вдалось отримати з нього код\n",
+        "inputType": "base64",
+        "options": {
+          "detail": "auto"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        -4880,
+        384
+      ],
+      "id": "361c22cc-0269-4f1b-9283-4c137659519b",
+      "name": "Analyze image",
+      "credentials": {
+        "openAiApi": {
+          "id": "Bz9EOMZ6SfuqaSXH",
+          "name": "OpenAI Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64fc11c7-5058-4cb8-8194-640cb9d063a8",
+              "name": "solv",
+              "value": "={{ $json.data }}",
+              "type": "string"
+            },
+            {
+              "id": "0c0215a8-f84a-4d09-a28d-469fcce018d1",
+              "name": "session_key",
+              "value": "={{ $('Attempt +1').item.json.session_key }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {
+          "stripBinary": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4592,
+        112
+      ],
+      "id": "8a092cfd-37e5-43d7-9673-b043c05a9a71",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ef89fe69-2be0-48d9-88bd-a8b64a1ebc01",
+              "name": "solv",
+              "value": "={{ $json['0'].content[0].text }}",
+              "type": "string"
+            },
+            {
+              "id": "ce917fe5-b8b4-4f9b-8de8-3851f77e6be2",
+              "name": "session_key",
+              "value": "={{ $('Attempt +1').item.json.session_key }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4592,
+        384
+      ],
+      "id": "f9170c03-8827-4e84-a362-31a97cfce35b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "22dd9ac7-49b0-40b8-a77c-0a61bd9b938c",
+              "name": "solv",
+              "value": "={{ $('StudySupportInf').item.json.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4592,
+        544
+      ],
+      "id": "fb2cdb20-e6f1-445d-8f8e-d75b273c3ec2",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -4400,
+        480
+      ],
+      "id": "145bb4f8-291d-4d7a-934a-eef1cbd2ba63",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "operation": "html",
+        "binaryPropertyName": "=data",
+        "options": {
+          "fileName": "={{ $('Get history').item.json.session_key }}.htm"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2512,
+        320
+      ],
+      "id": "0e5fcc9a-1777-461b-a95b-7bcf8642ad91",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -4592,
+        704
+      ],
+      "id": "6da9f6a3-fde8-4578-9585-4b581a5e4990",
+      "name": "Filter: Get First1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0d1e78c7-bc03-4054-9e5f-3ff135ebd5a2",
+              "leftValue": "={{ $now.diff(DateTime.fromISO($('search id_user in Users').item.json.last_updated), 'days').days  > 1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -7040,
+        432
+      ],
+      "id": "79d31c11-df7b-469c-bfea-c2476dbb8134",
+      "name": "was recently"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7c6cd584-958e-4f4f-a997-162ece5128ea",
+              "leftValue": "={{ !!$json.user_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -7616,
+        496
+      ],
+      "id": "75cda07f-76d5-4316-8ced-caa4d88f900f",
+      "name": "If \"Visited\""
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": " timestamp, sender, message_content, verdict",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -2640,
+        320
+      ],
+      "id": "964cb585-e350-4ce6-82c7-8647badef75c",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "content": "## Визначення статусу користувача ",
+        "height": 864,
+        "width": 2256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -7680,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "2bbd5bce-132d-45ae-a8b6-656e0f2559a1",
+      "name": "Attemp +1"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=1973424185"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "session_key": "={{ $json.session_key }}",
+            "attempts_count": "={{ $json.attempts_count +1 }}",
+            "last_updated": "={{ $now }}",
+            "user_id": "={{ $json.user_id }}"
+          },
+          "matchingColumns": [
+            "session_key"
+          ],
+          "schema": [
+            {
+              "id": "session_key",
+              "displayName": "session_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "task_id",
+              "displayName": "task_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "attempts_count",
+              "displayName": "attempts_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -5680,
+        384
+      ],
+      "id": "5e6aa340-f60b-4577-86a8-57ae63672b37",
+      "name": "Attempt +1",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('Merge1').item.json.user_id }}",
+            "reg_status": "wait_escalated"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3520,
+        80
+      ],
+      "id": "650604ea-b17b-4218-9790-b5978f0385b8",
+      "name": "set wait_ESCALATED",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "={{ $json.reply }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -3504,
+        304
+      ],
+      "id": "c656d9a0-9289-4189-936b-ea4b7f0856b7",
+      "name": "Send to user",
+      "webhookId": "f21c1721-3281-4f0e-8f58-9b5300645bb8",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Send to TeacherGroup').item.json.result.chat.id }}",
+        "binaryData": true,
+        "additionalFields": {
+          "message_thread_id": "={{ $('Send to TeacherGroup').item.json.result.message_thread_id }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2384,
+        320
+      ],
+      "id": "48dc03d9-01d3-424e-8758-1387496bb021",
+      "name": "Send a logs",
+      "webhookId": "f8fb8cef-a7e5-486d-9555-0d474b1d4851",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Аналіз відповіді АІ-агента",
+        "height": 880,
+        "width": 2016
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4176,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "ced17df2-0eec-4b79-a082-0fe01a422659",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -8704,
+        512
+      ],
+      "id": "f90b48c6-9905-48d4-a03d-72de382c267a",
+      "name": "StudySupportInf",
+      "webhookId": "82d35ee4-ba74-4dfc-9a92-7add2d6f39f7",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_TEACHER_GROUP_ID }}",
+        "text": "={{ $('StudySupportInf').item.json.message.text || \"вкладення\"}}",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "/success",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": true
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "message_thread_id": "={{ $json.thread_id }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        192
+      ],
+      "id": "1d51cd09-7062-4217-afe6-a4bb1873b03a",
+      "name": "redirection to teacher",
+      "webhookId": "ddb20ad1-a4bc-4792-ad5a-e382a4fc3e6e",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('search id_user in Users').item.json.user_id }}",
+        "text": "Очікуй відповіді вчителя.\nТобі прийде сповіщення у цей чат",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        320
+      ],
+      "id": "ff7a1b67-cc8a-4732-b62c-49a4808adfb7",
+      "name": "wait teacher",
+      "webhookId": "9973cd23-4a97-4cda-a993-85381d0520c3",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a2c577a2-1d12-4380-b5e4-bd11343882ad",
+              "leftValue": "={{ !!$json.user_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -3216,
+        304
+      ],
+      "id": "fe62a11a-a4e9-40b4-a05e-1e3500cff6e1",
+      "name": "new thread?"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1501740006,
+          "mode": "list",
+          "cachedResultName": "Thread_id",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=1501740006"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $json.result.chat.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3360,
+        304
+      ],
+      "id": "a953242b-a914-4aa9-a840-024465db94a3",
+      "name": "Get user's thread_id",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "$env.TELEGRAM_TEACHER_GROUP_ID",
+        "text": "={{ $('search id_user in Users').item.json.user_id }} @{{ $('search id_user in Users').item.json.username }} запитує допомогу із {{ $('Merge1').item.json.task_id }}.\nІсторія спілкування з агентом у файлі.\nВведи /success, щоб допустити до наступного завдання",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "message_thread_id": "={{ $json.thread_id }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2912,
+        320
+      ],
+      "id": "9f69ca56-7a8a-45a8-a936-308d7cd0bcef",
+      "name": "Send to TeacherGroup",
+      "webhookId": "3a4a8ac9-9933-4d0f-8355-811a584206a2",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Get user_id by thread #').item.json.user_id }}",
+        "text": "=Повідомлення від вчителя: {{ $('StudySupportInf').item.json.message.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7792,
+        336
+      ],
+      "id": "a6c885eb-d0cd-4ffc-9273-deb7e525be64",
+      "name": "Send a text message",
+      "webhookId": "ccc83183-a71d-441c-bafd-bf163ca1ae01",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de616206-0c89-4d8d-ab2f-b2a96c7e131a",
+              "leftValue": "={{ $('StudySupportInf').item.json.message.text }}",
+              "rightValue": "/success",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -8224,
+        320
+      ],
+      "id": "7da6e24c-2dd2-4f99-a157-db3b7f1ff4d7",
+      "name": "/success?"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('Get user_id by thread #').item.json.user_id }}",
+            "reg_status": "registered"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -8064,
+        192
+      ],
+      "id": "7c36c293-e6c6-42c0-b643-015af6979e5e",
+      "name": "set status reg",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Get user_id by thread #').item.json.user_id }}",
+        "text": "=Повідомлення від вчителя: \nПереходь до наступної задачі",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "New task",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": true,
+          "one_time_keyboard": true
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7792,
+        192
+      ],
+      "id": "80ccf30c-c8bb-4ef7-b0b3-d6a386de3122",
+      "name": "Send a text message2",
+      "webhookId": "4101d20e-91d1-42d6-9ff5-973f67e6c621",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ !!$json.user_id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    },
+                    "id": "5267763a-3537-44d7-8d7e-17e2c8f56b44"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "no registered"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3da4bfc6-ef93-4b7e-b8d4-75a37c1d8a35",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "wait_name",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "wait_name"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ac189eb1-0699-49db-9d0c-d60f72efc1ae",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "wait_class",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "wait_class"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "867d584a-d0b3-4682-b788-689d26ede543",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "registered",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "registered"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0be11d05-133f-4a3b-a0c7-476d54224f5e",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "wait_solution",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "wait_solution"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "40a87048-7f08-458a-b9eb-ca4a73447d80",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "wait_escalated",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "wait_escalated"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b0d60a7c-f244-4467-8a3a-44dc278a43a7",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "escalated",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "escalated"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "381234ab-4f79-4c43-8097-5c02460086b8",
+                    "leftValue": "={{ $json.reg_status }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "done"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -7600,
+        1168
+      ],
+      "id": "b6bc8af1-1bf0-406f-9471-1da424ee202e",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5ebc05e5-65c2-4455-90c6-93bb108425d4",
+              "leftValue": "={{ $('StudySupportInf').item.json.message.text }}",
+              "rightValue": "/my_status",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -7904,
+        512
+      ],
+      "id": "f6735055-284a-471d-852d-70af9c03ef8b",
+      "name": "no /my_status?",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 811795243,
+          "mode": "list",
+          "cachedResultName": "Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=811795243"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "task_id",
+              "lookupValue": "={{ $json.task_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6608,
+        1424
+      ],
+      "id": "0e6cd796-0b0d-45b1-8411-f8e77ef5fd49",
+      "name": "Get description1",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "=<b>Поточна задача</b>  {{ $('Get description1').item.json.task_id }}\nТема: {{ $('Get description1').item.json.topic }}\n<b>Умова:</b> {{ $('Get description1').item.json.description }}\n\n<b>Використано спроб: {{ $('get current task1').item.json.attempts_count }}</b> з <b>5</b>-ти.\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -6464,
+        1424
+      ],
+      "id": "7d53c201-81d4-4623-9d32-37cab46c70d3",
+      "name": "Send a description1",
+      "webhookId": "b0bff50d-4775-45b5-b31d-44873990720f",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=1973424185"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "active"
+            },
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $('StudySupportInf').item.json.message.chat.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6736,
+        1424
+      ],
+      "id": "8c0f317a-13c4-4416-a985-657d718498b9",
+      "name": "get current task1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "=Введи текстом рішення <b>{{ $('Get description1').item.json.task_id }}</b> АБО приєднай файл з розв’язком:",
+        "replyMarkup": "forceReply",
+        "forceReply": {
+          "force_reply": true
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -6320,
+        1424
+      ],
+      "id": "b7d87c30-be68-457c-b83a-16a8b79f1592",
+      "name": "Send Get solution1",
+      "webhookId": "30d60e9a-7d1b-4aee-91c5-d305f452421e",
+      "alwaysOutputData": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1973424185,
+          "mode": "list",
+          "cachedResultName": "Progress",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=1973424185"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "escalated",
+            "session_key": "={{ $('Merge1').item.json.session_key }}",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "session_key"
+          ],
+          "schema": [
+            {
+              "id": "session_key",
+              "displayName": "session_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "task_id",
+              "displayName": "task_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "attempts_count",
+              "displayName": "attempts_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3344,
+        80
+      ],
+      "id": "da29378f-9964-47ec-9d25-2229174ce1ee",
+      "name": "Task status: escalated",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('search id_user in Users').item.json.user_id }}",
+        "text": "Був запит на допомогу вчителя. |Очікуй відповіді.Тобі прийде сповіщення у цей чат",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7072,
+        1568
+      ],
+      "id": "c9d1495d-ae98-475f-bb98-f2fc373539bf",
+      "name": "wait teacher1",
+      "webhookId": "4b9d189b-807a-46fb-aacc-b7ca90f18a76",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $json.user_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -6640,
+        416
+      ],
+      "id": "834e957c-b082-4ab0-a4f3-421d759fd4ab",
+      "name": "Send \"chat type..\"",
+      "webhookId": "f3ab26ac-dd93-4c07-82b0-8f5b19d637ab",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Виведення статусу користувача ",
+        "height": 944,
+        "width": 1488,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -7680,
+        912
+      ],
+      "typeVersion": 1,
+      "id": "11828072-33f7-4e32-8827-98cae0968b98",
+      "name": "Attemp +"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1501740006,
+          "mode": "list",
+          "cachedResultName": "Thread_id",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=1501740006"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $json.user_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7312,
+        224
+      ],
+      "id": "9fa49afa-b5ed-4cc5-a905-8d91e3bcf463",
+      "name": "Get # thread",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('search id_user in Users').item.json.user_id }}",
+        "text": "Ти на етапі реєстрації. Введи ім’я та прізвище",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7264,
+        1056
+      ],
+      "id": "5dcb7c6c-c5ff-4d5e-9373-0f3a20ada9fd",
+      "name": "ask name1",
+      "webhookId": "242a1159-38bc-4940-91c4-8ba360ac13fc",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('search id_user in Users').item.json.user_id }}",
+        "text": "Ти на етапі реєстрації. Введи клас, в якому навчаєшся",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        1168
+      ],
+      "id": "ccd5a256-fb37-43ed-ad59-70d3c359e251",
+      "name": "ask class1",
+      "webhookId": "0b63ca76-8bc4-410a-a588-f141f9fc661e",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "Очікую розв’язку задачі.",
+        "replyMarkup": "replyKeyboardRemove",
+        "replyKeyboardRemove": {
+          "remove_keyboard": true
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7024,
+        1424
+      ],
+      "id": "321f75be-2335-43ed-a442-9f01756933a0",
+      "name": "Send current task",
+      "webhookId": "9ee90b48-d87d-4af8-961a-8fd9fa172984",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "Розв’язуємо задачі",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7056,
+        1296
+      ],
+      "id": "35c48cda-4606-4505-a03e-168bf40fadfc",
+      "name": "get task",
+      "webhookId": "8f3fb4f2-2ec1-4ede-a464-6a16e7dae666",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('search id_user in Users').item.json.user_id }}",
+        "text": "Ти в режимі діалогу з вчителем",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        1712
+      ],
+      "id": "8d516575-7a0d-4f88-80e9-52861b04f82d",
+      "name": "chat with teacher",
+      "webhookId": "f62cb03e-64dd-4792-8bd8-382c95459311",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{$env.TG_BOT_TOKEN}}/createForumTopic",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=chat_id",
+              "value": "$env.TELEGRAM_TEACHER_GROUP_ID"
+            },
+            {
+              "name": "name",
+              "value": "={{ $('search id_user in Users').item.json.full_name  ? $('search id_user in Users').item.json.full_name : '@' + $json.result.chat.username }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -3088,
+        128
+      ],
+      "id": "086bbd73-bdf0-4e73-a5dc-f143d02cea1d",
+      "name": "create thread"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1501740006,
+          "mode": "list",
+          "cachedResultName": "Thread_id",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=1501740006"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "thread_id": "={{ $json.result.message_thread_id }}",
+            "user_id": "={{ $('Send to user').item.json.result.chat.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "thread_id",
+              "displayName": "thread_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2960,
+        128
+      ],
+      "id": "994b2ecd-d1eb-4147-9981-620a489f981b",
+      "name": "save thread",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.output;\nlet parsed;\n\ntry {\n  // видалення можливої Markdown-розмітки\n  const cleanRaw = raw.replace(/```json/g, \"\").replace(/```/g, \"\").trim();\n  parsed = JSON.parse(raw);\n} catch (e) {\n  // якщо помилки парсингу відповіді LLM\n  return [{\n    json: {\n      error: \"JSON_PARSE_ERROR\",\n      verdict: \"CHAT\",\n      reply: \"Будь ласка, повтори запит.\",\n      raw\n    }\n  }];\n}\n\n// якщо прийшов масив з json — беремо перший елемент\nif (Array.isArray(parsed)) {\n  parsed = parsed[0];\n}\n\n// перевірка, чи отриманий JSON коректний \nif (\n  typeof parsed !== \"object\" ||\n  parsed === null ||\n  !(\"verdict\" in parsed) ||\n  !(\"reply\" in parsed)\n) {\n  return [{\n    json: {\n      error: \"INVALID_AI_RESPONSE\",\n      verdict: \"CHAT\",\n      reply: \"Отримано некоректну відповідь. Спробуй ще раз.\",\n      raw\n    }\n  }];\n}\n\n// Відповідь учню, з перевіркою кількість спроб\nconst attempts = $('Attempt +1').first().json.attempts_count;\n\nconst verdict =  \n        (attempts >= 5) && (parsed.verdict !== \"CORRECT\") \n        ? \"ESCALATED\" \n        : parsed.verdict;\n\nconst reply = \n        (attempts >= 5) && (verdict !== \"CORRECT\")\n        ? parsed.reply + \"\\n\\n !!! Переадресовано до вчителя.\\n Вичерпано кількість спроб.\"\n        : parsed.reply;\n \n\nreturn [{ json: { verdict, reply } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3888,
+        480
+      ],
+      "id": "83fd772c-902f-4a08-be00-e4b233632101",
+      "name": "normalize json"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5945233e-73bf-4751-8f80-39a24c230e8f",
+                    "leftValue": "={{ $json.verdict == \"LIMIT_attempts\" || $json.verdict == \"ESCALATED\" }}",
+                    "rightValue": "=ESCALATED",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ESCALATED"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "WRONG",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "29257517-862d-4aa7-bd10-85a520f1a254"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WRONG"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "16b1ccdb-c42f-478d-9d51-1afbda378006",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "CHAT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CHAT"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e17b24db-a920-4d01-bbbd-8ed8a3897045",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "CORRECT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CORRECT"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -3664,
+        448
+      ],
+      "id": "82a47663-75b5-4f8b-8e63-cc3b39765e50",
+      "name": "AI verdict:"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.chat.type == \"supergroup\" && $json.message.chat.id == $env.TELEGRAM_TEACHER_GROUP_ID  }}",
+                    "rightValue": "supergroup",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "27cb992f-f941-4cdd-bd32-a592bc626563"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "OfficialGroup"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5c2202c1-c7ad-48a9-ac72-121f6d7a7443",
+                    "leftValue": "={{ $json.message.chat.type }}",
+                    "rightValue": "private",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "private"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Other"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -8544,
+        496
+      ],
+      "id": "93ad9a4e-6b5b-456e-8c80-d5052adfc42d",
+      "name": "message source "
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "Ти на етапі реєстрації",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7456,
+        960
+      ],
+      "id": "58389187-c996-4ac5-a12d-c29784b38718",
+      "name": "Send an invite",
+      "webhookId": "e8b626b7-c4ca-4c9e-af6a-2f96146d2e99",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "reg_status": "wait_name",
+            "date_joined": "={{ $now }}",
+            "role": "student",
+            "username": "={{ $('StudySupportInf').item.json.message.from.username }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7312,
+        768
+      ],
+      "id": "8dcd398a-7a3d-48a4-a6bb-37f84caf9131",
+      "name": "Add new user",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1d54862b-e8e9-42a4-82f9-6acdc87ce652",
+                    "leftValue": "={{ $('StudySupportInf').item.json.message.document }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "document"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bbc7f750-ac9c-4e25-a6df-cbafec630e7f",
+                    "leftValue": "={{ $('StudySupportInf').item.json.message.photo }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "photo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('StudySupportInf').item.json.message.text }}",
+                    "rightValue": 11,
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "743ff4c8-6c19-44e4-a5f9-e2af944ce1ec"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d38a0149-8429-42b6-8bb9-40ed3f3ce407",
+                    "leftValue": "1",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "other"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "none",
+          "allMatchingOutputs": false
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -5296,
+        400
+      ],
+      "id": "4829d59d-dfc3-4f77-98e1-9a96b60e3cf3",
+      "name": "Switch type of answer"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7960888f-c3d2-460e-8198-f277a4695252",
+              "leftValue": "={{ $('StudySupportInf').item.json.message.document.mime_type }}",
+              "rightValue": "text",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5168,
+        176
+      ],
+      "id": "66f5aa8b-08fb-49ed-b7e3-9891f876d31b",
+      "name": "If correct type"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 641418667,
+          "mode": "list",
+          "cachedResultName": "Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=641418667"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "session_key": "={{ $('Merge1').item.json.session_key }}",
+            "timestamp": "={{ $now }}",
+            "sender": "user",
+            "message_content": "={{ $json.solv }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "session_key",
+              "displayName": "session_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sender",
+              "displayName": "sender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message_content",
+              "displayName": "message_content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "verdict",
+              "displayName": "verdict",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4224,
+        288
+      ],
+      "id": "30890340-85bd-4b62-ac2f-8d667426671a",
+      "name": "log user",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 641418667,
+          "mode": "list",
+          "cachedResultName": "Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=641418667"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "session_key": "={{ $('Merge1').item.json.session_key }}",
+            "timestamp": "={{ $now }}",
+            "sender": "AI",
+            "message_content": "={{ $json.reply }}",
+            "verdict": "={{ $json.verdict }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "session_key",
+              "displayName": "session_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sender",
+              "displayName": "sender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message_content",
+              "displayName": "message_content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "verdict",
+              "displayName": "verdict",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3760,
+        288
+      ],
+      "id": "9a44acf5-c6b9-4867-b223-94b0d6384f76",
+      "name": "log AI",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 641418667,
+          "mode": "list",
+          "cachedResultName": "Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=641418667"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "session_key",
+              "lookupValue": "={{ $('Merge1').item.json.session_key || $('Attempt +1').item.json.session_key}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2768,
+        320
+      ],
+      "id": "22237842-8da2-46ec-a81c-688f21568ff7",
+      "name": "Get history",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "reg_status": "done"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -5680,
+        752
+      ],
+      "id": "03e7bed2-2fa6-450a-b91c-debbdfafa7dd",
+      "name": "done",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "Вітаю! Всі задачі виконані! |Очікуйте фінального оцінювання від вчителя.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7168,
+        64
+      ],
+      "id": "45083a10-78c1-460a-a067-1c69991e52f4",
+      "name": "done1",
+      "webhookId": "8e09ba3d-c3b4-4b5d-894d-fdc266b0e693",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+        "text": "Вітаю! Всі задачі виконані! \nОчікуйте фінального оцінювання від ментора.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -7424,
+        1712
+      ],
+      "id": "5e76501a-ac57-4cc6-b0d5-4386e706225a",
+      "name": "done2",
+      "webhookId": "011df8fd-d0d9-441e-8a2a-4baf9ce0c23f",
+      "credentials": {
+        "telegramApi": {
+          "id": "i9MON0QkzqzsOwQX",
+          "name": "Telegram Bot Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "все зроблено. Бот вітає і запитує, чи хоче додаткові задачі. Надсилає ментору запит (або ж бере з бази)",
+        "height": 80,
+        "width": 278,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5664,
+        880
+      ],
+      "typeVersion": 1,
+      "id": "4505ea08-56fc-456a-b241-3686ca3dd104",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('Get user_id by thread #').item.json.user_id }}",
+            "reg_status": "escalated"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -8064,
+        336
+      ],
+      "id": "0ac6fdaa-2503-4bb7-966f-186e0a054daa",
+      "name": "set status escalated",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('StudySupportInf').item.json.message.chat.id }}",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6880,
+        1424
+      ],
+      "id": "b93c3dc6-8f6b-4b57-be85-391bb203b626",
+      "name": "Update last_visit1",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI",
+          "mode": "list",
+          "cachedResultName": "study_support_inf",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HsXzVui3PZh5HHaeO-emS5S6JiFXzL51S_gVpCEQHGI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GOlPMbzb4edSjO1_xBwn8otSOdygIZHK6fEFav9uq8I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('Update last_visit').item.json.user_id }}",
+            "reg_status": "wait_solution",
+            "last_updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "user_id"
+          ],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "class",
+              "displayName": "class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "date_joined",
+              "displayName": "date_joined",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reg_status",
+              "displayName": "reg_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_updated",
+              "displayName": "last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -5536,
+        480
+      ],
+      "id": "7414124b-86ce-4215-a39c-9533c87c0794",
+      "name": "set status \"wait_solution\"1",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $env.SHEET_THREADS }}",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "=thread_id",
+              "lookupValue": "={{ $json.message.message_thread_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -8384,
+        320
+      ],
+      "id": "6e778e6b-29ed-422c-b4ef-f2faa2bf4185",
+      "name": "Get user_id by thread #",
+      "credentials": {
+        "googleApi": {
+          "id": "IQ8TjHbQhiOnp1X7",
+          "name": "Google Service Account Tutor"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "is active task": {
+      "main": [
+        [
+          {
+            "node": "command type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If \"ask new Task\"",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get assigned tasks": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all task": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "unsolved tasks?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "unsolved tasks?": {
+      "main": [
+        [
+          {
+            "node": "Filter: Get First",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "save progress": {
+      "main": [
+        [
+          {
+            "node": "Send New task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "set status \"wait_solution\"1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get current task": {
+      "main": [
+        [
+          {
+            "node": "Filter: Get Latest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get description": {
+      "main": [
+        [
+          {
+            "node": "Send a description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: Get Latest": {
+      "main": [
+        [
+          {
+            "node": "command type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: Get First": {
+      "main": [
+        [
+          {
+            "node": "save progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If \"ask new Task\"": {
+      "main": [
+        [
+          {
+            "node": "Get assigned tasks",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get all task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask new task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search id_user in Users": {
+      "main": [
+        [
+          {
+            "node": "no /my_status?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Switch \"status reg\"": {
+      "main": [
+        [
+          {
+            "node": "done1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get # thread",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "wait teacher",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "was recently",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update last_visit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update class",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update name": {
+      "main": [
+        [
+          {
+            "node": "ask class",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update class": {
+      "main": [
+        [
+          {
+            "node": "Success reg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Success reg": {
+      "main": [
+        [
+          {
+            "node": "Update last_visit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set status \"wait_solution\"": {
+      "main": [
+        [
+          {
+            "node": "Send Get solution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update last_visit": {
+      "main": [
+        [
+          {
+            "node": "Get active task",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send \"chat type..\"",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "command type": {
+      "main": [
+        [
+          {
+            "node": "set status \"wait_solution\"",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get description",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attempt +1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get active task": {
+      "main": [
+        [
+          {
+            "node": "is active task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "status completed": {
+      "main": [
+        [
+          {
+            "node": "uncheck wait_sol",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "uncheck wait_sol": {
+      "main": [
+        [
+          {
+            "node": "congratulations, new task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "uncheck wait_solution": {
+      "main": [
+        [
+          {
+            "node": "Update last_visit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get task info": {
+      "main": [
+        [
+          {
+            "node": "Filter: Get First1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "normalize json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get task info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file1": {
+      "main": [
+        [
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get task info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "log user",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Send a logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: Get First1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "was recently": {
+      "main": [
+        [
+          {
+            "node": "get current task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "uncheck wait_solution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If \"Visited\"": {
+      "main": [
+        [
+          {
+            "node": "Switch \"status reg\"",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add new user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send \"chat type..\"1": {
+      "main": [
+        []
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt +1": {
+      "main": [
+        [
+          {
+            "node": "Switch type of answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set wait_ESCALATED": {
+      "main": [
+        [
+          {
+            "node": "Task status: escalated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to user": {
+      "main": [
+        [
+          {
+            "node": "Get user's thread_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "StudySupportInf": {
+      "main": [
+        [
+          {
+            "node": "Send \"chat type..\"2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "message source ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "new thread?": {
+      "main": [
+        [
+          {
+            "node": "create thread",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send to TeacherGroup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get user's thread_id": {
+      "main": [
+        [
+          {
+            "node": "new thread?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to TeacherGroup": {
+      "main": [
+        [
+          {
+            "node": "Get history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "/success?": {
+      "main": [
+        [
+          {
+            "node": "set status reg",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "set status escalated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set status reg": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        []
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Send an invite",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ask name1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ask class1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "get task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send current task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "wait teacher1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "chat with teacher",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "done2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "no /my_status?": {
+      "main": [
+        [
+          {
+            "node": "If \"Visited\"",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get description1": {
+      "main": [
+        [
+          {
+            "node": "Send a description1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get current task1": {
+      "main": [
+        [
+          {
+            "node": "Get description1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a description1": {
+      "main": [
+        [
+          {
+            "node": "Send Get solution1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get # thread": {
+      "main": [
+        [
+          {
+            "node": "redirection to teacher",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ask name1": {
+      "main": [
+        []
+      ]
+    },
+    "ask class1": {
+      "main": [
+        []
+      ]
+    },
+    "Send current task": {
+      "main": [
+        [
+          {
+            "node": "Update last_visit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get task": {
+      "main": [
+        [
+          {
+            "node": "Update last_visit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create thread": {
+      "main": [
+        [
+          {
+            "node": "save thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "save thread": {
+      "main": [
+        [
+          {
+            "node": "Send to TeacherGroup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "normalize json": {
+      "main": [
+        [
+          {
+            "node": "log AI",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI verdict:",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI verdict:": {
+      "main": [
+        [
+          {
+            "node": "Send to user",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "set wait_ESCALATED",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a comment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a comment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "status completed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "message source ": {
+      "main": [
+        [
+          {
+            "node": "Get user_id by thread #",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "search id_user in Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an invite": {
+      "main": [
+        [
+          {
+            "node": "Add new user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add new user": {
+      "main": [
+        [
+          {
+            "node": "ask name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch type of answer": {
+      "main": [
+        [
+          {
+            "node": "If correct type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get task info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send \"unknown format\"",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If correct type": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "error file type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "log user": {
+      "main": [
+        [
+          {
+            "node": "Send \"chat type..\"1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "log AI": {
+      "main": [
+        []
+      ]
+    },
+    "Get history": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "done": {
+      "main": [
+        [
+          {
+            "node": "Send Succes solution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set status escalated": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update last_visit1": {
+      "main": [
+        [
+          {
+            "node": "get current task1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get user_id by thread #": {
+      "main": [
+        [
+          {
+            "node": "/success?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Kyiv",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "85392b8d-9f7f-4efe-bc06-d36978fa79e6",
+  "meta": {
+    "templateId": "6210",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "449891512f534e2fa8bca13bbc20df4fbe29cff76c0e9a12f10e17ffac296f02"
+  },
+  "id": "tlMewsbAnylIT6Py",
+  "tags": []
+}
